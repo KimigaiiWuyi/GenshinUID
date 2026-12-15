@@ -894,5 +894,33 @@
       "2": "",
       "4": "stellarDmgBonus+50"
     }
+  },
+  "肇史之遗": {
+    "normal_effect": {
+      "2": "addAtk+18",
+      "4": ""
+    },
+    "fight_effect": {
+      "2": "",
+      "4": "critRate+40"
+    },
+    "group_effect": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "遥天奉翠华引": {
+    "normal_effect": {
+      "2": "energyRecharge+20",
+      "4": ""
+    },
+    "fight_effect": {
+      "2": "",
+      "4": "EQ:dmgBonus+25"
+    },
+    "group_effect": {
+      "2": "",
+      "4": ""
+    }
   }
 }

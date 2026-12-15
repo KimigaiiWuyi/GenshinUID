@@ -2945,6 +2945,46 @@
         "typeDescTextMapHash": 3406920767
     },
     {
+        "descTextMapHash": 869379866,
+        "icon": "UI_RelicIcon_15049_4",
+        "id": 400440,
+        "itemType": "ITEM_DISPLAY",
+        "nameTextMapHash": 4244945561,
+        "param": 15049,
+        "rankLevel": 4,
+        "typeDescTextMapHash": 3009196775
+    },
+    {
+        "descTextMapHash": 4149297242,
+        "icon": "UI_RelicIcon_15049_4",
+        "id": 400441,
+        "itemType": "ITEM_DISPLAY",
+        "nameTextMapHash": 700413969,
+        "param": 15049,
+        "rankLevel": 5,
+        "typeDescTextMapHash": 3353729239
+    },
+    {
+        "descTextMapHash": 2294255242,
+        "icon": "UI_RelicIcon_15050_4",
+        "id": 400450,
+        "itemType": "ITEM_DISPLAY",
+        "nameTextMapHash": 2298675897,
+        "param": 15050,
+        "rankLevel": 4,
+        "typeDescTextMapHash": 2473245255
+    },
+    {
+        "descTextMapHash": 382026778,
+        "icon": "UI_RelicIcon_15050_4",
+        "id": 400451,
+        "itemType": "ITEM_DISPLAY",
+        "nameTextMapHash": 1216207889,
+        "param": 15050,
+        "rankLevel": 5,
+        "typeDescTextMapHash": 2463726023
+    },
+    {
         "descTextMapHash": 454636058,
         "displayType": "RELIQUARY_ITEM_SMELT",
         "icon": "UI_DisplayItemIcon_419000",
@@ -3383,5 +3423,27 @@
         "param": 15042,
         "rankLevel": 5,
         "typeDescTextMapHash": 162090967
+    },
+    {
+        "descTextMapHash": 1321576274,
+        "displayType": "RELIQUARY_ITEM_SMELT",
+        "icon": "UI_DisplayItemIcon_419040",
+        "id": 419040,
+        "itemType": "ITEM_DISPLAY",
+        "nameTextMapHash": 2351078009,
+        "param": 15043,
+        "rankLevel": 5,
+        "typeDescTextMapHash": 1344387767
+    },
+    {
+        "descTextMapHash": 904247946,
+        "displayType": "RELIQUARY_ITEM_SMELT",
+        "icon": "UI_DisplayItemIcon_419041",
+        "id": 419041,
+        "itemType": "ITEM_DISPLAY",
+        "nameTextMapHash": 1208555473,
+        "param": 15044,
+        "rankLevel": 5,
+        "typeDescTextMapHash": 509300463
     }
 ]

@@ -5,8 +5,8 @@
     "variantAvg": "https://akasha.cv/api/charts/calculations/{calculationId}?variant={variant}",
     "note": "avgStats is the arithmetic mean of the top 1% bucket for that leaderboard. Same for every player."
   },
-  "fetchedAt": "2026-11-03T12:54:19Z",
-  "count": 527,
+  "fetchedAt": "2026-12-14T12:02:09Z",
+  "count": 564,
   "leaderboards": [
     {
       "characterId": 10000002,
@@ -7474,20 +7474,20 @@
       "refinement": 1,
       "calculationId": "1000005804",
       "avgStats": {
-        "maxHp": 16195.588814281078,
-        "atk": 2421.1508102374664,
-        "def": 648.9473864304381,
-        "elementalMastery": 123.90510515446104,
-        "energyRecharge": 1.0920242527667139,
+        "maxHp": 16042.668701395452,
+        "atk": 2554.3294069372323,
+        "def": 639.2934567178927,
+        "elementalMastery": 116.47675251616265,
+        "energyRecharge": 1.071645933145602,
         "healingBonus": 0.0,
-        "critRate": 0.7534446800987583,
-        "critDamage": 2.3529347871821993,
-        "electroDamageBonus": 0.05182488827495616
+        "critRate": 0.6860612853509347,
+        "critDamage": 2.489389931543121,
+        "electroDamageBonus": 0.00015141337977819761
       },
       "score": {
-        "avg": 1061774.867476852,
-        "min": 1016990.6313452222,
-        "max": 1254392.341237142
+        "avg": 1167016.8140709794,
+        "min": 1132652.1266139331,
+        "max": 1329309.0724168064
       }
     },
     {
@@ -7501,20 +7501,20 @@
       "refinement": 1,
       "calculationId": "1000005805",
       "avgStats": {
-        "maxHp": 16153.740019708526,
-        "atk": 2279.0962485057735,
-        "def": 642.5549502159325,
-        "elementalMastery": 164.07318378080075,
-        "energyRecharge": 1.1045732110054223,
+        "maxHp": 16136.581679809744,
+        "atk": 2509.367055732587,
+        "def": 644.6089646562683,
+        "elementalMastery": 150.50044807039436,
+        "energyRecharge": 1.0884473193670532,
         "healingBonus": 0.0,
-        "critRate": 0.9179325714237258,
-        "critDamage": 1.9016043186649307,
-        "electroDamageBonus": 0.20932424841149033
+        "critRate": 0.9056925740438472,
+        "critDamage": 1.9139903218184056,
+        "electroDamageBonus": 0.016876294610047027
       },
       "score": {
-        "avg": 805410.3588737166,
-        "min": 777392.6689886455,
-        "max": 1027515.7367392004
+        "avg": 856962.8428928307,
+        "min": 826721.2132824815,
+        "max": 1062855.9391912904
       }
     },
     {
@@ -7528,26 +7528,26 @@
       "refinement": 1,
       "calculationId": "1000005806",
       "avgStats": {
-        "maxHp": 16133.4853375895,
-        "atk": 2804.6139324757146,
-        "def": 645.3431784647474,
-        "elementalMastery": 141.15026069099545,
-        "energyRecharge": 1.0883033257935306,
+        "maxHp": 16056.303248735116,
+        "atk": 2996.5838785228416,
+        "def": 640.0052716232675,
+        "elementalMastery": 128.50890054426344,
+        "energyRecharge": 1.0731023144721321,
         "healingBonus": 0.0,
-        "critRate": 0.7384160720314885,
-        "critDamage": 1.761818606877831,
-        "pyroDamageBonus": 0.12000000000000406,
-        "hydroDamageBonus": 0.12000000000000406,
-        "anemoDamageBonus": 0.12000000000000406,
-        "cryoDamageBonus": 0.12000000000000406,
-        "electroDamageBonus": 0.22682681318642628,
-        "dendroDamageBonus": 0.12000000000000406,
-        "geoDamageBonus": 0.12000000000000406
+        "critRate": 0.6790984390965759,
+        "critDamage": 1.8625837598299437,
+        "pyroDamageBonus": 0.12000000000000412,
+        "hydroDamageBonus": 0.12000000000000412,
+        "anemoDamageBonus": 0.12000000000000412,
+        "cryoDamageBonus": 0.12000000000000412,
+        "electroDamageBonus": 0.12093394907332415,
+        "dendroDamageBonus": 0.12000000000000412,
+        "geoDamageBonus": 0.12000000000000412
       },
       "score": {
-        "avg": 893845.2450032014,
-        "min": 858041.5975338775,
-        "max": 1090872.4027950005
+        "avg": 980967.845931942,
+        "min": 949900.673482514,
+        "max": 1134102.9017460458
       }
     },
     {
@@ -7561,20 +7561,47 @@
       "refinement": 5,
       "calculationId": "1000005807",
       "avgStats": {
-        "maxHp": 16145.209690988588,
-        "atk": 2168.2996978730407,
-        "def": 646.1942449571306,
-        "elementalMastery": 138.77142806424982,
-        "energyRecharge": 1.0896211095777601,
+        "maxHp": 16024.141481848406,
+        "atk": 2307.024644913402,
+        "def": 638.2289924198551,
+        "elementalMastery": 129.41683079115842,
+        "energyRecharge": 1.070863775256207,
         "healingBonus": 0.0,
-        "critRate": 0.7521355236287649,
-        "critDamage": 2.245359306127843,
-        "electroDamageBonus": 0.07449903863176383
+        "critRate": 0.6844568353217579,
+        "critDamage": 2.373475951714404,
+        "electroDamageBonus": 0.00041225861061474955
       },
       "score": {
-        "avg": 801503.9846508327,
-        "min": 768682.390101264,
-        "max": 950387.1398601352
+        "avg": 879289.6766294976,
+        "min": 852586.4364758787,
+        "max": 1004517.1541006231
+      }
+    },
+    {
+      "characterId": 10000058,
+      "characterName": "Yae Miko",
+      "element": "Electro",
+      "leaderboard": "Stellar-Conduct Triple Cryo, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Starsealed Edict",
+      "weaponId": "14525",
+      "refinement": 1,
+      "calculationId": "1000005808",
+      "avgStats": {
+        "maxHp": 16034.033151075651,
+        "atk": 2409.133845481599,
+        "def": 638.3927404558752,
+        "elementalMastery": 119.37451408200486,
+        "energyRecharge": 1.0712261494890423,
+        "healingBonus": 0.0,
+        "critRate": 0.6903797823137975,
+        "critDamage": 2.9165873131823763,
+        "electroDamageBonus": 0.00015143457129391182
+      },
+      "score": {
+        "avg": 1239751.0442297896,
+        "min": 1205663.342755849,
+        "max": 1401556.5956842517
       }
     },
     {
@@ -9548,20 +9575,20 @@
       "refinement": 1,
       "calculationId": "1000008600",
       "avgStats": {
-        "maxHp": 19614.213255385108,
-        "atk": 2361.044119973929,
-        "def": 854.1172967834198,
-        "elementalMastery": 29.32696960885614,
-        "energyRecharge": 1.0872834914604053,
+        "maxHp": 19406.116476881838,
+        "atk": 2399.962675159256,
+        "def": 838.0766965147355,
+        "elementalMastery": 28.28832969272054,
+        "energyRecharge": 1.079577315656999,
         "healingBonus": 0.0,
-        "critRate": 0.6169277462882737,
-        "critDamage": 2.3566551581697452,
-        "cryoDamageBonus": 0.466430308023931
+        "critRate": 0.6293899504650091,
+        "critDamage": 2.427190737042653,
+        "cryoDamageBonus": 0.46266165909739376
       },
       "score": {
-        "avg": 443497.4901471123,
-        "min": 433333.19601405936,
-        "max": 476333.04981144716
+        "avg": 462367.30603831663,
+        "min": 449729.0286189076,
+        "max": 522439.85945190664
       }
     },
     {
@@ -9575,26 +9602,26 @@
       "refinement": 1,
       "calculationId": "1000008601",
       "avgStats": {
-        "maxHp": 19577.141121193938,
-        "atk": 2472.6112147007148,
-        "def": 851.1837820488048,
-        "elementalMastery": 32.526969573696505,
-        "energyRecharge": 1.089197279648324,
+        "maxHp": 19417.11573862395,
+        "atk": 2508.2410231005406,
+        "def": 841.3358620047213,
+        "elementalMastery": 28.708990277216408,
+        "energyRecharge": 1.076800059870645,
         "healingBonus": 0.0,
-        "critRate": 0.5043588076250966,
-        "critDamage": 2.217971674313709,
-        "cryoDamageBonus": 0.5852939443646311,
-        "pyroDamageBonus": 0.11999999999999997,
-        "hydroDamageBonus": 0.11999999999999997,
-        "anemoDamageBonus": 0.11999999999999997,
-        "electroDamageBonus": 0.11999999999999997,
-        "dendroDamageBonus": 0.11999999999999997,
-        "geoDamageBonus": 0.11999999999999997
+        "critRate": 0.5135509601101721,
+        "critDamage": 2.302278574133798,
+        "cryoDamageBonus": 0.585664881487722,
+        "pyroDamageBonus": 0.12000000000000373,
+        "hydroDamageBonus": 0.12000000000000373,
+        "anemoDamageBonus": 0.12000000000000373,
+        "electroDamageBonus": 0.12000000000000373,
+        "dendroDamageBonus": 0.12000000000000373,
+        "geoDamageBonus": 0.12000000000000373
       },
       "score": {
-        "avg": 358588.82879845763,
-        "min": 350062.40589191776,
-        "max": 387136.12970252417
+        "avg": 375024.7048807982,
+        "min": 365238.1428845986,
+        "max": 429538.10086842213
       }
     },
     {
@@ -9608,20 +9635,20 @@
       "refinement": 5,
       "calculationId": "1000008602",
       "avgStats": {
-        "maxHp": 19528.56312476477,
-        "atk": 1895.0961813140937,
-        "def": 849.1082827625955,
-        "elementalMastery": 33.75971197987362,
-        "energyRecharge": 1.0904450070151028,
+        "maxHp": 19418.895000719185,
+        "atk": 1922.2495896404027,
+        "def": 840.2359827040375,
+        "elementalMastery": 27.994100379723477,
+        "energyRecharge": 1.0783530942628143,
         "healingBonus": 0.0,
-        "critRate": 0.5302485047234302,
-        "critDamage": 2.669404704790471,
-        "cryoDamageBonus": 0.4370515197740519
+        "critRate": 0.5393819751623351,
+        "critDamage": 2.7691566896202624,
+        "cryoDamageBonus": 0.42737379622976646
       },
       "score": {
-        "avg": 446250.7092169871,
-        "min": 435073.1587181131,
-        "max": 492278.6654820915
+        "avg": 465761.9726437793,
+        "min": 453597.948370355,
+        "max": 539425.1735336517
       }
     },
     {
@@ -9635,20 +9662,20 @@
       "refinement": 1,
       "calculationId": "1000008603",
       "avgStats": {
-        "maxHp": 19717.669491587803,
-        "atk": 2419.585345542071,
-        "def": 858.8612783575142,
-        "elementalMastery": 34.15174232055952,
-        "energyRecharge": 1.1003353107124236,
+        "maxHp": 19490.749247840773,
+        "atk": 2474.471647915511,
+        "def": 843.2808487994232,
+        "elementalMastery": 32.057991316485406,
+        "energyRecharge": 1.089550302227963,
         "healingBonus": 0.0,
-        "critRate": 0.5320801684586064,
-        "critDamage": 2.4561259136610163,
-        "cryoDamageBonus": 0.41274545900421705
+        "critRate": 0.5596113509778646,
+        "critDamage": 2.5065673193363827,
+        "cryoDamageBonus": 0.3874113897791019
       },
       "score": {
-        "avg": 1061630.2159803736,
-        "min": 1040576.836417209,
-        "max": 1161450.9578365379
+        "avg": 1091581.5395427926,
+        "min": 1064977.9177492484,
+        "max": 1219767.5096386867
       }
     },
     {
@@ -9662,26 +9689,26 @@
       "refinement": 1,
       "calculationId": "1000008604",
       "avgStats": {
-        "maxHp": 19585.983003954334,
-        "atk": 2493.988680095011,
-        "def": 851.348955086531,
-        "elementalMastery": 30.828105940031072,
-        "energyRecharge": 1.088519855231525,
+        "maxHp": 19391.661622593463,
+        "atk": 2554.0705603234996,
+        "def": 839.8100743745744,
+        "elementalMastery": 28.693949995001095,
+        "energyRecharge": 1.0786588946367501,
         "healingBonus": 0.0,
-        "critRate": 0.4426010802216627,
-        "critDamage": 2.354126370331527,
-        "cryoDamageBonus": 0.5549090956165156,
-        "pyroDamageBonus": 0.11999999999999997,
-        "hydroDamageBonus": 0.11999999999999997,
-        "anemoDamageBonus": 0.11999999999999997,
-        "electroDamageBonus": 0.11999999999999997,
-        "dendroDamageBonus": 0.11999999999999997,
-        "geoDamageBonus": 0.11999999999999997
+        "critRate": 0.44818796328462424,
+        "critDamage": 2.4261606616208957,
+        "cryoDamageBonus": 0.5489156866309504,
+        "pyroDamageBonus": 0.12000000000000373,
+        "hydroDamageBonus": 0.12000000000000373,
+        "anemoDamageBonus": 0.12000000000000373,
+        "electroDamageBonus": 0.12000000000000373,
+        "dendroDamageBonus": 0.12000000000000373,
+        "geoDamageBonus": 0.12000000000000373
       },
       "score": {
-        "avg": 943052.7435764183,
-        "min": 923339.4134942087,
-        "max": 1017582.3164061756
+        "avg": 982451.7534828294,
+        "min": 959675.5854523751,
+        "max": 1114063.347161681
       }
     },
     {
@@ -9883,6 +9910,147 @@
         "avg": 1480676.0105455099,
         "min": 1447723.123770969,
         "max": 1622971.3580454362
+      }
+    },
+    {
+      "characterId": 10000086,
+      "characterName": "Wriothesley",
+      "element": "Cryo",
+      "leaderboard": "Stellar-Conduct Team, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Cashflow Supervision",
+      "weaponId": "14513",
+      "refinement": 1,
+      "calculationId": "1000008612",
+      "avgStats": {
+        "maxHp": 19566.285430577307,
+        "atk": 2798.5678269056352,
+        "def": 852.7548950978369,
+        "elementalMastery": 73.22555689551105,
+        "energyRecharge": 1.0786273227518939,
+        "healingBonus": 0.0,
+        "critRate": 0.6751489326191847,
+        "critDamage": 2.3835653271691646,
+        "cryoDamageBonus": 0.0003755036311332259
+      },
+      "score": {
+        "avg": 3021865.0063224197,
+        "min": 2938915.9848527364,
+        "max": 3337183.9041764433
+      }
+    },
+    {
+      "characterId": 10000086,
+      "characterName": "Wriothesley",
+      "element": "Cryo",
+      "leaderboard": "Stellar-Conduct Team, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Skyward Atlas",
+      "weaponId": "14501",
+      "refinement": 1,
+      "calculationId": "1000008613",
+      "avgStats": {
+        "maxHp": 19447.205774974456,
+        "atk": 2880.381216761444,
+        "def": 846.087073920856,
+        "elementalMastery": 84.2045872024471,
+        "energyRecharge": 1.077663154114264,
+        "healingBonus": 0.0,
+        "critRate": 0.5297139340333187,
+        "critDamage": 2.291420013890221,
+        "pyroDamageBonus": 0.12000000000000373,
+        "hydroDamageBonus": 0.12000000000000373,
+        "anemoDamageBonus": 0.12000000000000373,
+        "cryoDamageBonus": 0.12976309437967248,
+        "electroDamageBonus": 0.12000000000000373,
+        "dendroDamageBonus": 0.12000000000000373,
+        "geoDamageBonus": 0.12000000000000373
+      },
+      "score": {
+        "avg": 2476618.549330652,
+        "min": 2413040.8455138095,
+        "max": 2783726.581293143
+      }
+    },
+    {
+      "characterId": 10000086,
+      "characterName": "Wriothesley",
+      "element": "Cryo",
+      "leaderboard": "Stellar-Conduct Team, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "The Widsith",
+      "weaponId": "14402",
+      "refinement": 5,
+      "calculationId": "1000008614",
+      "avgStats": {
+        "maxHp": 19484.033033766835,
+        "atk": 2192.912246539047,
+        "def": 848.9563478900884,
+        "elementalMastery": 78.49844166301189,
+        "energyRecharge": 1.0797771214359762,
+        "healingBonus": 0.0,
+        "critRate": 0.5648582801209545,
+        "critDamage": 2.762755738095858,
+        "cryoDamageBonus": 0.00575772231760838
+      },
+      "score": {
+        "avg": 2571547.6653729556,
+        "min": 2508199.628837923,
+        "max": 2893310.7982104155
+      }
+    },
+    {
+      "characterId": 10000086,
+      "characterName": "Wriothesley",
+      "element": "Cryo",
+      "leaderboard": "Stellar-Conduct Team, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Starsealed Edict",
+      "weaponId": "14525",
+      "refinement": 1,
+      "calculationId": "1000008615",
+      "avgStats": {
+        "maxHp": 19581.677537712338,
+        "atk": 2291.919404773257,
+        "def": 855.6807855284113,
+        "elementalMastery": 71.69396412029552,
+        "energyRecharge": 1.082796890512569,
+        "healingBonus": 0.0,
+        "critRate": 0.6143145521078616,
+        "critDamage": 3.1943870845221447,
+        "cryoDamageBonus": 0.0008761751336629064
+      },
+      "score": {
+        "avg": 3190019.266268349,
+        "min": 3108300.94279916,
+        "max": 3581556.008217094
+      }
+    },
+    {
+      "characterId": 10000086,
+      "characterName": "Wriothesley",
+      "element": "Cryo",
+      "leaderboard": "Stellar-Conduct Team, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Lost Prayer to the Sacred Winds",
+      "weaponId": "14502",
+      "refinement": 1,
+      "calculationId": "1000008616",
+      "avgStats": {
+        "maxHp": 19602.87664364762,
+        "atk": 2496.7491055304927,
+        "def": 854.4162253930459,
+        "elementalMastery": 77.05707712660853,
+        "energyRecharge": 1.0822130064003066,
+        "healingBonus": 0.0,
+        "critRate": 0.7603006651101345,
+        "critDamage": 2.385924097218156,
+        "cryoDamageBonus": 0.00025033575189443996
+      },
+      "score": {
+        "avg": 2528794.4580607726,
+        "min": 2454528.7848942773,
+        "max": 2896012.0324917133
       }
     },
     {
@@ -13999,6 +14167,443 @@
       }
     },
     {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Sunny Morning Sleep-In",
+      "weaponId": "14518",
+      "refinement": 1,
+      "calculationId": "1000010900",
+      "avgStats": {
+        "maxHp": 18790.34793004866,
+        "atk": 1207.556958904704,
+        "def": 855.732770588562,
+        "elementalMastery": 937.0371029474105,
+        "energyRecharge": 1.103342124912623,
+        "healingBonus": 0.0,
+        "critRate": 0.6584134799987579,
+        "critDamage": 1.6700023464694915,
+        "anemoDamageBonus": 0.0037429111531190975,
+        "cryoDamageBonus": 0.00011342155009451795
+      },
+      "score": {
+        "avg": 2338871.0830610255,
+        "min": 2285793.0048447903,
+        "max": 2570673.7656286852
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Starsealed Edict",
+      "weaponId": "14525",
+      "refinement": 1,
+      "calculationId": "1000010901",
+      "avgStats": {
+        "maxHp": 18743.56732489761,
+        "atk": 1174.3737552632958,
+        "def": 852.8704186483466,
+        "elementalMastery": 727.7926867138311,
+        "energyRecharge": 1.0995631832090726,
+        "healingBonus": 0.0,
+        "critRate": 0.7288413441884078,
+        "critDamage": 2.5872324795499595,
+        "anemoDamageBonus": 0.004536862003780725,
+        "cryoDamageBonus": 5.6710775047258974e-05,
+        "dendroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 2382806.910824925,
+        "min": 2328534.615870605,
+        "max": 2639220.4974864414
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Reliquary of Truth",
+      "weaponId": "14521",
+      "refinement": 1,
+      "calculationId": "1000010902",
+      "avgStats": {
+        "maxHp": 18749.03159336324,
+        "atk": 1162.518432038164,
+        "def": 851.9655644985113,
+        "elementalMastery": 741.2735865145298,
+        "energyRecharge": 1.0984488920526374,
+        "healingBonus": 0.0,
+        "critRate": 0.7834168450857697,
+        "critDamage": 2.3964770917489804,
+        "anemoDamageBonus": 0.004650283553875243,
+        "cryoDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 2266309.382482523,
+        "min": 2215431.4067754764,
+        "max": 2495351.7652489427
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Starcaller's Watch",
+      "weaponId": "14517",
+      "refinement": 1,
+      "calculationId": "1000010903",
+      "avgStats": {
+        "maxHp": 18768.284345777945,
+        "atk": 1194.9628431275569,
+        "def": 854.6932748839522,
+        "elementalMastery": 1053.531685106247,
+        "energyRecharge": 1.1009054896018677,
+        "healingBonus": 0.0,
+        "critRate": 0.6646622891105135,
+        "critDamage": 1.6523730836273671,
+        "anemoDamageBonus": 0.0037429111531190975,
+        "cryoDamageBonus": 0.00011342155009451795
+      },
+      "score": {
+        "avg": 2093969.4206621367,
+        "min": 2046729.805825158,
+        "max": 2299992.9873453802
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Sacrificial Fragments",
+      "weaponId": "14403",
+      "refinement": 5,
+      "calculationId": "1000010904",
+      "avgStats": {
+        "maxHp": 18749.132313922,
+        "atk": 1086.2595639810863,
+        "def": 853.9180019619838,
+        "elementalMastery": 928.3669478027069,
+        "energyRecharge": 1.0996442041173944,
+        "healingBonus": 0.0,
+        "critRate": 0.6690856162467751,
+        "critDamage": 1.6337539910986496,
+        "anemoDamageBonus": 0.0007372400756143666,
+        "cryoDamageBonus": 0.00011342155009451795
+      },
+      "score": {
+        "avg": 2377703.3159443056,
+        "min": 2321716.7095366577,
+        "max": 2610913.920238493
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "The Widsith",
+      "weaponId": "14402",
+      "refinement": 5,
+      "calculationId": "1000010905",
+      "avgStats": {
+        "maxHp": 18738.000359292957,
+        "atk": 1136.0180397859551,
+        "def": 852.516886150854,
+        "elementalMastery": 726.934743491225,
+        "energyRecharge": 1.0974772096440892,
+        "healingBonus": 0.0,
+        "critRate": 0.7085312496679044,
+        "critDamage": 2.080827110459357,
+        "anemoDamageBonus": 0.004253308128544429,
+        "cryoDamageBonus": 0.00011342155009451795
+      },
+      "score": {
+        "avg": 1990792.5756950465,
+        "min": 1944116.0089100257,
+        "max": 2194142.096027376
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "C6 Premium Stellar, Avg DMG",
+      "short": "C6 STELLAR",
+      "weapon": "Sunny Morning Sleep-In",
+      "weaponId": "14518",
+      "refinement": 1,
+      "calculationId": "1000010906",
+      "avgStats": {
+        "maxHp": 18830.82828320374,
+        "atk": 1181.7344674416656,
+        "def": 859.9497335471739,
+        "elementalMastery": 991.2678399280373,
+        "energyRecharge": 1.10989486630852,
+        "healingBonus": 0.0,
+        "critRate": 0.5430261075015217,
+        "critDamage": 1.747491535897404,
+        "anemoDamageBonus": 0.006975425330812856,
+        "pyroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 3674506.818791331,
+        "min": 3592501.94633045,
+        "max": 4011521.85697937
+      },
+      "defaultVariant": "c6",
+      "defaultVariantAvgStats": {
+        "maxHp": 18858.03842509966,
+        "atk": 1156.6518960777619,
+        "def": 842.5005937488309,
+        "elementalMastery": 1029.2287486965274,
+        "energyRecharge": 1.0930958400922446,
+        "healingBonus": 0.0,
+        "critRate": 0.5302500206017738,
+        "critDamage": 1.8763041711396722,
+        "anemoDamageBonus": 0.0062499999999999995
+      },
+      "defaultVariantScore": {
+        "avg": 3902751.9904535473,
+        "min": 3848007.0432063993,
+        "max": 3976612.049968493
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "C6 Premium Stellar, Avg DMG",
+      "short": "C6 STELLAR",
+      "weapon": "Starsealed Edict",
+      "weaponId": "14525",
+      "refinement": 1,
+      "calculationId": "1000010907",
+      "avgStats": {
+        "maxHp": 18818.998917134897,
+        "atk": 1164.9257750550494,
+        "def": 857.8181113333288,
+        "elementalMastery": 782.468868042706,
+        "energyRecharge": 1.1123296867652956,
+        "healingBonus": 0.0,
+        "critRate": 0.5726173364588023,
+        "critDamage": 2.671841403704408,
+        "anemoDamageBonus": 0.007826086956521733,
+        "pyroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 3489926.6427960494,
+        "min": 3415509.0175832035,
+        "max": 3830869.091833931
+      },
+      "defaultVariant": "c6",
+      "defaultVariantAvgStats": {
+        "maxHp": 18725.700520688963,
+        "atk": 1139.5311507357817,
+        "def": 851.5075828852645,
+        "elementalMastery": 849.3779154728481,
+        "energyRecharge": 1.0847333391717127,
+        "healingBonus": 0.0,
+        "critRate": 0.5401125205960028,
+        "critDamage": 2.7394500036730025,
+        "anemoDamageBonus": 0.0062499999999999995
+      },
+      "defaultVariantScore": {
+        "avg": 3703000.742841724,
+        "min": 3645464.2530724634,
+        "max": 3830869.091833931
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "C6 Premium Stellar, Avg DMG",
+      "short": "C6 STELLAR",
+      "weapon": "Reliquary of Truth",
+      "weaponId": "14521",
+      "refinement": 1,
+      "calculationId": "1000010908",
+      "avgStats": {
+        "maxHp": 18866.586003902652,
+        "atk": 1168.2966713471267,
+        "def": 860.7421143252882,
+        "elementalMastery": 791.5013180416439,
+        "energyRecharge": 1.1203004242855208,
+        "healingBonus": 0.0,
+        "critRate": 0.5878089429825385,
+        "critDamage": 2.4821622362665163,
+        "anemoDamageBonus": 0.011115311909262722,
+        "pyroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 3274738.3223134847,
+        "min": 3189953.3464191463,
+        "max": 3652881.4952102867
+      },
+      "defaultVariant": "c6",
+      "defaultVariantAvgStats": {
+        "maxHp": 18694.290075679546,
+        "atk": 1133.2915144465233,
+        "def": 853.1744981881092,
+        "elementalMastery": 889.8104153050405,
+        "energyRecharge": 1.0966000076367566,
+        "healingBonus": 0.0,
+        "critRate": 0.5757250221516587,
+        "critDamage": 2.4650791714814217
+      },
+      "defaultVariantScore": {
+        "avg": 3490096.0041909814,
+        "min": 3440277.9771834263,
+        "max": 3574838.332180504
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "C6 Premium Stellar, Avg DMG",
+      "short": "C6 STELLAR",
+      "weapon": "Starcaller's Watch",
+      "weaponId": "14517",
+      "refinement": 1,
+      "calculationId": "1000010909",
+      "avgStats": {
+        "maxHp": 18827.3087719331,
+        "atk": 1175.5756074153464,
+        "def": 860.150734153101,
+        "elementalMastery": 1102.7750119029704,
+        "energyRecharge": 1.1091598946292507,
+        "healingBonus": 0.0,
+        "critRate": 0.5483081490973145,
+        "critDamage": 1.720907452606331,
+        "anemoDamageBonus": 0.007088846880907372,
+        "pyroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 3291772.310334824,
+        "min": 3216733.134240257,
+        "max": 3609808.4198986874
+      },
+      "defaultVariant": "c6",
+      "defaultVariantAvgStats": {
+        "maxHp": 18739.658981764398,
+        "atk": 1152.4238895733927,
+        "def": 846.4981320451412,
+        "elementalMastery": 1144.4437487958073,
+        "energyRecharge": 1.0901250064905113,
+        "healingBonus": 0.0,
+        "critRate": 0.5338125203349281,
+        "critDamage": 1.8429250039773022,
+        "anemoDamageBonus": 0.0062499999999999995
+      },
+      "defaultVariantScore": {
+        "avg": 3502855.639458155,
+        "min": 3456497.6877047988,
+        "max": 3562610.242848081
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "C6 Premium Stellar, Avg DMG",
+      "short": "C6 STELLAR",
+      "weapon": "Sacrificial Fragments",
+      "weaponId": "14403",
+      "refinement": 5,
+      "calculationId": "1000010910",
+      "avgStats": {
+        "maxHp": 18818.399220613093,
+        "atk": 1074.8974365138172,
+        "def": 859.8940589083034,
+        "elementalMastery": 974.4121158409447,
+        "energyRecharge": 1.1093481366441753,
+        "healingBonus": 0.0,
+        "critRate": 0.5530994157778981,
+        "critDamage": 1.6904610254475467,
+        "anemoDamageBonus": 0.001474480151228733,
+        "pyroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 3736237.664556881,
+        "min": 3647949.4198455084,
+        "max": 4116436.3998417817
+      },
+      "defaultVariant": "c6",
+      "defaultVariantAvgStats": {
+        "maxHp": 18717.435475252114,
+        "atk": 1052.396793772467,
+        "def": 852.5063869853425,
+        "elementalMastery": 1009.7299988077785,
+        "energyRecharge": 1.0868833396496331,
+        "healingBonus": 0.0,
+        "critRate": 0.5300833542314671,
+        "critDamage": 1.8400041713086266
+      },
+      "defaultVariantScore": {
+        "avg": 3985108.5949236644,
+        "min": 3918881.027877379,
+        "max": 4051406.897804959
+      }
+    },
+    {
+      "characterId": 10000109,
+      "characterName": "Yumemizuki Mizuki",
+      "element": "Anemo",
+      "leaderboard": "C6 Premium Stellar, Avg DMG",
+      "short": "C6 STELLAR",
+      "weapon": "The Widsith",
+      "weaponId": "14402",
+      "refinement": 5,
+      "calculationId": "1000010911",
+      "avgStats": {
+        "maxHp": 18811.84224006175,
+        "atk": 1129.36542610823,
+        "def": 857.9192401346379,
+        "elementalMastery": 775.1291592198522,
+        "energyRecharge": 1.1111719929849997,
+        "healingBonus": 0.0,
+        "critRate": 0.566427884646328,
+        "critDamage": 2.1482350898123945,
+        "anemoDamageBonus": 0.007032136105860114,
+        "pyroDamageBonus": 5.6710775047258974e-05
+      },
+      "score": {
+        "avg": 3013107.3894148264,
+        "min": 2944881.321424907,
+        "max": 3300976.317729647
+      },
+      "defaultVariant": "c6",
+      "defaultVariantAvgStats": {
+        "maxHp": 18804.41347435238,
+        "atk": 1106.1799297959444,
+        "def": 851.1904144943447,
+        "elementalMastery": 822.1491655453642,
+        "energyRecharge": 1.0917416727859741,
+        "healingBonus": 0.0,
+        "critRate": 0.5363958548093252,
+        "critDamage": 2.2639958378835936,
+        "anemoDamageBonus": 0.0062499999999999995
+      },
+      "defaultVariantScore": {
+        "avg": 3205147.982156198,
+        "min": 3147693.530422119,
+        "max": 3299198.23804595
+      }
+    },
+    {
       "characterId": 10000111,
       "characterName": "Varesa",
       "element": "Electro",
@@ -17100,6 +17705,500 @@
         "avg": 1868757.1285560816,
         "min": 1837796.9475828484,
         "max": 2075065.6755361997
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Starsealed Edict",
+      "weaponId": "14525",
+      "refinement": 1,
+      "calculationId": "1000013600",
+      "avgStats": {
+        "maxHp": 17466.717121990805,
+        "atk": 1205.565667161701,
+        "def": 873.7830227065416,
+        "elementalMastery": 814.4064595789843,
+        "energyRecharge": 1.113611723665554,
+        "healingBonus": 0.0,
+        "critRate": 0.6715507452470522,
+        "critDamage": 2.967781524730623
+      },
+      "score": {
+        "avg": 2947491.148910284,
+        "min": 2891905.712025008,
+        "max": 3232783.757312804
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Reliquary of Truth",
+      "weaponId": "14521",
+      "refinement": 1,
+      "calculationId": "1000013601",
+      "avgStats": {
+        "maxHp": 17435.630263961346,
+        "atk": 1205.7652494559443,
+        "def": 876.5367889976128,
+        "elementalMastery": 825.0877520461834,
+        "energyRecharge": 1.111595540099822,
+        "healingBonus": 0.0,
+        "critRate": 0.6970009867227793,
+        "critDamage": 2.807388289016056
+      },
+      "score": {
+        "avg": 2528397.0256483485,
+        "min": 2475295.668621567,
+        "max": 2742017.578706433
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "The Widsith",
+      "weaponId": "14402",
+      "refinement": 5,
+      "calculationId": "1000013602",
+      "avgStats": {
+        "maxHp": 17449.93125646438,
+        "atk": 1169.8078199965742,
+        "def": 874.8957828868142,
+        "elementalMastery": 803.718633578059,
+        "energyRecharge": 1.1088402258262429,
+        "healingBonus": 0.0,
+        "critRate": 0.6668133056266906,
+        "critDamage": 2.4698225870117434
+      },
+      "score": {
+        "avg": 2310263.9821807095,
+        "min": 2267174.7992409803,
+        "max": 2517630.2728930367
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Winter's Heavy Heart",
+      "weaponId": "14437",
+      "refinement": 5,
+      "calculationId": "1000013603",
+      "avgStats": {
+        "maxHp": 17455.571676780095,
+        "atk": 1167.343634504687,
+        "def": 875.6978416736204,
+        "elementalMastery": 798.7755418243039,
+        "energyRecharge": 1.1079881726472638,
+        "healingBonus": 0.0,
+        "critRate": 0.6711939819329278,
+        "critDamage": 2.486389132702041
+      },
+      "score": {
+        "avg": 2681768.551202773,
+        "min": 2632674.412365921,
+        "max": 2903415.5497090835
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Dawning Frost",
+      "weaponId": "14434",
+      "refinement": 5,
+      "calculationId": "1000013604",
+      "avgStats": {
+        "maxHp": 17456.27460919267,
+        "atk": 1173.2933741286988,
+        "def": 876.5663467753453,
+        "elementalMastery": 790.2690925872541,
+        "energyRecharge": 1.107761481754237,
+        "healingBonus": 0.0,
+        "critRate": 0.6655828709162429,
+        "critDamage": 2.5006381663268824
+      },
+      "score": {
+        "avg": 2638779.4320951723,
+        "min": 2593212.984444253,
+        "max": 2839873.7105377167
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Sacrificial Fragments",
+      "weaponId": "14403",
+      "refinement": 5,
+      "calculationId": "1000013605",
+      "avgStats": {
+        "maxHp": 17447.962392629728,
+        "atk": 1114.1269513633813,
+        "def": 877.1443942094568,
+        "elementalMastery": 996.0415685422608,
+        "energyRecharge": 1.1066903466146683,
+        "healingBonus": 0.0,
+        "critRate": 0.6543734506129789,
+        "critDamage": 2.023627659054471
+      },
+      "score": {
+        "avg": 2257718.8046929357,
+        "min": 2216463.902621783,
+        "max": 2442253.6163317147
+      }
+    },
+    {
+      "characterId": 10000136,
+      "characterName": "Mitya",
+      "element": "Electro",
+      "leaderboard": "Premium Stellar-Conduct, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Clash of Kings",
+      "weaponId": "14435",
+      "refinement": 5,
+      "calculationId": "1000013606",
+      "avgStats": {
+        "maxHp": 17539.68190979282,
+        "atk": 1170.3761277396163,
+        "def": 884.9451398471014,
+        "elementalMastery": 802.1837955123957,
+        "energyRecharge": 1.125452688583528,
+        "healingBonus": 0.0,
+        "critRate": 0.7474530420151607,
+        "critDamage": 2.2059647701868537
+      },
+      "score": {
+        "avg": 2364945.8603349277,
+        "min": 2311873.107394705,
+        "max": 2601073.9171649674
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Beyond the Chrysalis",
+      "weaponId": "11522",
+      "refinement": 1,
+      "calculationId": "1000014300",
+      "avgStats": {
+        "maxHp": 18949.327182523055,
+        "atk": 2673.715524857459,
+        "def": 797.7445752164947,
+        "elementalMastery": 116.06261118836615,
+        "energyRecharge": 1.079577629181935,
+        "healingBonus": 0.0,
+        "critRate": 0.7986414729030235,
+        "critDamage": 2.255606681480182
+      },
+      "score": {
+        "avg": 4000316.264380495,
+        "min": 3935044.3104428216,
+        "max": 4257503.869746024
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Silver Light",
+      "weaponId": "11438",
+      "refinement": 5,
+      "calculationId": "1000014301",
+      "avgStats": {
+        "maxHp": 18996.205939289608,
+        "atk": 2653.7635402769315,
+        "def": 801.7389155255674,
+        "elementalMastery": 304.59063778689546,
+        "energyRecharge": 1.0807418993886255,
+        "healingBonus": 0.0,
+        "critRate": 0.7754690588333362,
+        "critDamage": 1.9195818088280858
+      },
+      "score": {
+        "avg": 3067075.6810990856,
+        "min": 3017021.3693677513,
+        "max": 3289998.222253698
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "New Bough",
+      "weaponId": "11437",
+      "refinement": 5,
+      "calculationId": "1000014302",
+      "avgStats": {
+        "maxHp": 18964.516887398735,
+        "atk": 2280.51372487607,
+        "def": 800.3187101833795,
+        "elementalMastery": 116.23213435108008,
+        "energyRecharge": 1.0789743276469297,
+        "healingBonus": 0.0,
+        "critRate": 0.7900907024295198,
+        "critDamage": 2.4095782144981808
+      },
+      "score": {
+        "avg": 3510226.736285206,
+        "min": 3451806.6172047067,
+        "max": 3754944.307154693
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Emberwell",
+      "weaponId": "11436",
+      "refinement": 5,
+      "calculationId": "1000014303",
+      "avgStats": {
+        "maxHp": 18993.493435122222,
+        "atk": 2578.7455388516164,
+        "def": 802.0334865309719,
+        "elementalMastery": 259.157116153771,
+        "energyRecharge": 1.0804186418782558,
+        "healingBonus": 0.0,
+        "critRate": 0.7749157206379288,
+        "critDamage": 1.920844024594254
+      },
+      "score": {
+        "avg": 3162016.598948799,
+        "min": 3110129.719563391,
+        "max": 3389811.202868525
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Exaiphanes Blade",
+      "weaponId": "11521",
+      "refinement": 5,
+      "calculationId": "1000014304",
+      "avgStats": {
+        "maxHp": 19037.59184449425,
+        "atk": 2565.0503185441175,
+        "def": 804.7202194756355,
+        "elementalMastery": 130.83946338665487,
+        "energyRecharge": 1.0818289862136041,
+        "healingBonus": 0.0,
+        "critRate": 0.9085350900598089,
+        "critDamage": 2.05982032478263
+      },
+      "score": {
+        "avg": 3038259.0168532166,
+        "min": 2991465.7612403226,
+        "max": 3305484.4875909933
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Premium Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Harbinger of Dawn",
+      "weaponId": "11302",
+      "refinement": 5,
+      "calculationId": "1000014305",
+      "avgStats": {
+        "maxHp": 18950.36691461671,
+        "atk": 2077.0136565846788,
+        "def": 798.1351941645546,
+        "elementalMastery": 136.77432764913314,
+        "energyRecharge": 1.075684378407221,
+        "healingBonus": 0.0,
+        "critRate": 0.890091363506211,
+        "critDamage": 2.5054730767880566
+      },
+      "score": {
+        "avg": 2927974.5362354536,
+        "min": 2887704.7518704776,
+        "max": 3123387.34502474
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Double Cryo Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Beyond the Chrysalis",
+      "weaponId": "11522",
+      "refinement": 1,
+      "calculationId": "1000014306",
+      "avgStats": {
+        "maxHp": 18860.411809901776,
+        "atk": 2793.634341949319,
+        "def": 793.1828114090321,
+        "elementalMastery": 98.05233238547964,
+        "energyRecharge": 1.076579169589153,
+        "healingBonus": 0.0,
+        "critRate": 0.6926151338627654,
+        "critDamage": 2.3883998574249437
+      },
+      "score": {
+        "avg": 2985236.716167005,
+        "min": 2943838.245869787,
+        "max": 3167886.024643755
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Double Cryo Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Silver Light",
+      "weaponId": "11438",
+      "refinement": 5,
+      "calculationId": "1000014307",
+      "avgStats": {
+        "maxHp": 18925.370261284832,
+        "atk": 2727.8075078534803,
+        "def": 798.9920329962605,
+        "elementalMastery": 291.22567812747246,
+        "energyRecharge": 1.0818388178352596,
+        "healingBonus": 0.0,
+        "critRate": 0.6870174818550889,
+        "critDamage": 2.0212312568015376
+      },
+      "score": {
+        "avg": 2243817.9725753595,
+        "min": 2211567.877096908,
+        "max": 2392357.4161043065
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Double Cryo Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "New Bough",
+      "weaponId": "11437",
+      "refinement": 5,
+      "calculationId": "1000014308",
+      "avgStats": {
+        "maxHp": 18869.180116782743,
+        "atk": 2378.3359902484553,
+        "def": 795.4129550250562,
+        "elementalMastery": 96.34379243994982,
+        "energyRecharge": 1.0775148263325054,
+        "healingBonus": 0.0,
+        "critRate": 0.6917486630044393,
+        "critDamage": 2.534211815585085
+      },
+      "score": {
+        "avg": 2620919.3371129585,
+        "min": 2584724.1467332635,
+        "max": 2783157.0991777214
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Double Cryo Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Emberwell",
+      "weaponId": "11436",
+      "refinement": 5,
+      "calculationId": "1000014309",
+      "avgStats": {
+        "maxHp": 18933.70888289811,
+        "atk": 2650.676974499287,
+        "def": 799.2499047747218,
+        "elementalMastery": 246.5088769771203,
+        "energyRecharge": 1.0820006667140825,
+        "healingBonus": 0.0,
+        "critRate": 0.6874541656166481,
+        "critDamage": 2.020164859185315
+      },
+      "score": {
+        "avg": 2324004.2919728407,
+        "min": 2290598.9638253246,
+        "max": 2479496.231212368
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Double Cryo Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Exaiphanes Blade",
+      "weaponId": "11521",
+      "refinement": 5,
+      "calculationId": "1000014310",
+      "avgStats": {
+        "maxHp": 19140.230997661438,
+        "atk": 2642.2977226555404,
+        "def": 812.1515462135965,
+        "elementalMastery": 109.40390226973447,
+        "energyRecharge": 1.0881767489320215,
+        "healingBonus": 0.0,
+        "critRate": 0.8551813100891045,
+        "critDamage": 2.058223186157609
+      },
+      "score": {
+        "avg": 2080421.5496345777,
+        "min": 2045675.522842772,
+        "max": 2267606.6831316245
+      }
+    },
+    {
+      "characterId": 10000143,
+      "characterName": "Vesna",
+      "element": "Anemo",
+      "leaderboard": "Double Cryo Stellar, Avg DMG",
+      "short": "STELLAR",
+      "weapon": "Harbinger of Dawn",
+      "weaponId": "11302",
+      "refinement": 5,
+      "calculationId": "1000014311",
+      "avgStats": {
+        "maxHp": 19090.991084375804,
+        "atk": 2156.907224445925,
+        "def": 808.5662482653266,
+        "elementalMastery": 113.03319055642643,
+        "energyRecharge": 1.0820899546025058,
+        "healingBonus": 0.0,
+        "critRate": 0.8113050813483913,
+        "critDamage": 2.5076081461592623
+      },
+      "score": {
+        "avg": 1932373.612165252,
+        "min": 1903112.0134790742,
+        "max": 2079225.0580030254
       }
     },
     {

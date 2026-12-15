@@ -7477,5 +7477,92 @@
         "note": "默认满层：精通=基础值+炬中法度3层(每层基础值一半)；暴伤仅对星超导反应生效，DSL仅通用stellarCritDmg"
       }
     }
+  },
+  "炎烈狮牙": {
+    "normal": {
+      "normal_effect": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": ""
+      }
+    },
+    "fight": {
+      "fight_effect": {
+        "1": "addAtk+20",
+        "2": "addAtk+25",
+        "3": "addAtk+30",
+        "4": "addAtk+35",
+        "5": "addAtk+40"
+      },
+      "group_effect": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "time": 0,
+      "extra": {}
+    }
+  },
+  "春潮": {
+    "normal": {
+      "normal_effect": {
+        "1": "addAtk+16",
+        "2": "addAtk+20",
+        "3": "addAtk+24",
+        "4": "addAtk+28",
+        "5": "addAtk+32"
+      }
+    },
+    "fight": {
+      "fight_effect": {
+        "1": "addAtk+16;stellarSuperconductDmgBonus+40",
+        "2": "addAtk+20;stellarSuperconductDmgBonus+50",
+        "3": "addAtk+24;stellarSuperconductDmgBonus+60",
+        "4": "addAtk+28;stellarSuperconductDmgBonus+70",
+        "5": "addAtk+32;stellarSuperconductDmgBonus+80"
+      },
+      "group_effect": {
+        "1": "stellarSuperconductDmgBonus+40",
+        "2": "stellarSuperconductDmgBonus+50",
+        "3": "stellarSuperconductDmgBonus+60",
+        "4": "stellarSuperconductDmgBonus+70",
+        "5": "stellarSuperconductDmgBonus+80"
+      },
+      "time": 15,
+      "extra": {}
+    }
+  },
+  "银昼": {
+    "normal": {
+      "normal_effect": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": ""
+      }
+    },
+    "fight": {
+      "fight_effect": {
+        "1": "addAtk+40;stellarCritDmg+40",
+        "2": "addAtk+52;stellarCritDmg+52",
+        "3": "addAtk+64;stellarCritDmg+64",
+        "4": "addAtk+76;stellarCritDmg+76",
+        "5": "addAtk+88;stellarCritDmg+88"
+      },
+      "group_effect": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": ""
+      },
+      "time": 6,
+      "extra": {}
+    }
   }
 }

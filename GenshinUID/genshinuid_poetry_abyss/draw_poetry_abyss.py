@@ -231,7 +231,7 @@ async def draw_poetry_abyss_img(uid: str, ev: Event, active: Optional[int] = Non
         char_side_path = CHAR_SIDE_PATH / f"{_char_id}.png"
         if not char_side_path.exists():
             await download_file(max_damage_avatar["avatar_icon"], 3, f"{_char_id}.png")
-        char_side = Image.open(char_side_path)
+        char_side = Image.open(char_side_path).convert("RGBA")
         char_side = char_side.resize((75, 75))
         best_hit.paste(char_side, (27, 7), char_side)
         best_hit_draw = ImageDraw.Draw(best_hit)

@@ -111,7 +111,7 @@ async def draw_hard_challenge_img(uid: str, ev: Event, schedule_index: int = 0) 
         mpath = ICON_PATH / monster_name
         if not mpath.exists():
             await download_file(monster_bg, 8, monster_name)
-        monster_img = Image.open(mpath).resize((563, 563))
+        monster_img = Image.open(mpath).convert("RGBA").resize((563, 563))
         card.paste(monster_img, (425, -73), monster_img)
         card_draw.rounded_rectangle((726, 31, 826, 68), 5, (192, 24, 24))
         card_draw.text((776, 50), f"Lv{monster['level']}", "white", gs_font_26, "mm")
@@ -137,7 +137,7 @@ async def draw_hard_challenge_img(uid: str, ev: Event, schedule_index: int = 0) 
                 3,
                 side_path_name_1,
             )
-        side_img_1 = Image.open(side_path_1).resize((83, 83))
+        side_img_1 = Image.open(side_path_1).convert("RGBA").resize((83, 83))
 
         side_path_name_2 = f"{best_avatar[1]['avatar_id']}.png"
         side_path_2 = CHAR_SIDE_PATH / side_path_name_2
@@ -147,7 +147,7 @@ async def draw_hard_challenge_img(uid: str, ev: Event, schedule_index: int = 0) 
                 3,
                 side_path_name_2,
             )
-        side_img_2 = Image.open(side_path_2).resize((83, 83))
+        side_img_2 = Image.open(side_path_2).convert("RGBA").resize((83, 83))
 
         card.paste(side_img_1, (54, 291), side_img_1)
         card.paste(side_img_2, (435, 291), side_img_2)

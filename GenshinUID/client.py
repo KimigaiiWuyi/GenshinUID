@@ -11,9 +11,13 @@ from websockets.asyncio.client import ClientConnection, connect
 
 from .send import (
     send_gs,
+    is_ban_packet,
     is_log_packet,
+    is_kick_packet,
     is_delete_packet,
+    handle_ban_packet,
     handle_log_packet,
+    handle_kick_packet,
     handle_delete_packet,
 )
 from .config import gs_config
@@ -79,11 +83,33 @@ class GsClient:
                         handle_log_packet(msg)
                         continue
                     bot_list = _pick_bots(msg)
-                    if not bot_list:
+                    if is_delete_packet(msg.content) or is_ban_packet(msg.content) or is_kick_packet(msg.content):
+                        if not bot_list:
+                            if msg.echo:
+                                await self._send_recall_receipt(msg, "__send_error__:未找到匹配的 Bot 实例")
+                            continue
+                        ok = False
+                        reason = ""
+                        try:
+                            for bot in bot_list:
+                                if is_delete_packet(msg.content):
+                                    ok, reason = await handle_delete_packet(bot, msg)
+                                elif is_ban_packet(msg.content):
+                                    ok, reason = await handle_ban_packet(bot, msg)
+                                    if ok and msg.bot_id in {"qqgroup", "qqguild", "discord"}:
+                                        await self._report_ban_meta(bot, msg)
+                                else:
+                                    ok, reason = await handle_kick_packet(bot, msg)
+                        except Exception as exc:
+                            ok = False
+                            reason = str(exc) or type(exc).__name__
+                        if msg.echo:
+                            result_id = "ok" if ok else f"__send_error__:{reason or '执行失败'}"
+                            await self._send_recall_receipt(msg, result_id)
                         continue
-                    if is_delete_packet(msg.content):
-                        for bot in bot_list:
-                            await handle_delete_packet(bot, msg)
+                    if not bot_list:
+                        if msg.echo:
+                            await self._send_recall_receipt(msg, None)
                         continue
                     recall_id: str | list[str] | None = None
                     try:
@@ -116,15 +142,61 @@ class GsClient:
     async def _input(self, msg: MessageReceive) -> None:
         await self.msg_list.put(msg)
 
+    async def _report_ban_meta(self, bot: Bot, msg: MessageSend) -> None:
+        if not msg.content or not isinstance(msg.content[0].data, dict):
+            return
+        raw = msg.content[0].data
+        user_id = str(raw["user_id"]) if "user_id" in raw and raw["user_id"] is not None else ""
+        group_id = str(raw["group_id"]) if "group_id" in raw and raw["group_id"] is not None else ""
+        raw_dur = raw["duration"] if "duration" in raw else 0
+        if isinstance(raw_dur, bool):
+            dur = 0
+        elif isinstance(raw_dur, int):
+            dur = raw_dur
+        elif isinstance(raw_dur, str) and raw_dur.isdigit():
+            dur = int(raw_dur)
+        else:
+            dur = 0
+        if not user_id or not group_id:
+            return
+        meta = MessageReceive(
+            bot_id=msg.bot_id,
+            bot_self_id=str(bot.self_id),
+            user_type="group",
+            group_id=group_id,
+            user_id=user_id,
+            sender={},
+            msg_id="",
+            user_pm=6,
+            content=[
+                GsMessage(
+                    type="meta-group_ban",
+                    data={
+                        "user_id": user_id,
+                        "group_id": group_id,
+                        "duration": dur,
+                        "operator_id": str(bot.self_id),
+                    },
+                )
+            ],
+        )
+        await self._input(meta)
+
     async def _send_recall_receipt(
         self,
         msg: MessageSend,
         recall_id: str | list[str] | None,
     ) -> None:
+        is_direct = msg.target_type == "direct"
         receipt = MessageReceive(
             bot_id=msg.bot_id,
             bot_self_id=msg.bot_self_id,
-            user_id="",
+            user_type="direct" if is_direct else "group",
+            group_id=None if is_direct else (msg.target_id or None),
+            user_id=(msg.target_id or "") if is_direct else "",
+            sender={},
+            msg_id="",
+            user_pm=6,
             content=[
                 GsMessage(
                     type="recall_message_id",

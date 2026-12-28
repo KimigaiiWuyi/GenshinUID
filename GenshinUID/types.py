@@ -33,6 +33,11 @@ class BanPayload(TypedDict, total=False):
     duration: int | str
 
 
+class KickPayload(TypedDict, total=False):
+    user_id: str
+    group_id: str
+
+
 class DeletePayload(TypedDict, total=False):
     message_id: str
 

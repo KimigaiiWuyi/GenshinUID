@@ -16,10 +16,12 @@ content=[Message('meta-<事件名>', data)] 的 MessageReceive, 交回 __init__ 
 - `MetaEvent.data` 即 meta 段的 data 字典, 插件侧用 `ev.get_meta(key)` 读取;
   务必包含 `user_id` / `group_id`(若适用), 既供插件读取, 也供 core 回填顶层字段.
 
-当前支持的元事件(以 OneBot V11 为基准, 跨适配器同语义同名):
+当前支持的元事件(以 OneBot V11 为基准, 跨适配器同语义同名, 仅五种标准事件):
 - user_join_group: 用户加入群/频道
-- user_exit_group: 用户退出群/频道
-- poke:           戳一戳(群/私聊)
+- user_exit_group: 用户退出群/频道 (含可选 kick 布尔值)
+- group_ban:       群成员被禁言/解除禁言 (duration 秒, 0=解除)
+- group_recall:    群消息被撤回 (message_id)
+- poke:            戳一戳(群/私聊)
 """
 
 from typing import Any, Dict, Literal, Callable, Optional, NamedTuple
@@ -69,13 +71,51 @@ def _ob11_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
             },
         )
     if ntype == "group_decrease":
+        sub_type = str(raw_data.get("sub_type", "") or "")
         return MetaEvent(
             "user_exit_group",
             {
                 "user_id": _s(raw_data.get("user_id")),
                 "group_id": _s(raw_data.get("group_id")),
                 "operator_id": _s(raw_data.get("operator_id")),
-                "sub_type": raw_data.get("sub_type", ""),
+                "kick": sub_type in ("kick", "kick_me"),
+                "sub_type": sub_type,
+            },
+        )
+    if ntype == "group_ban":
+        user_id = _s(raw_data.get("user_id"))
+        if not user_id or user_id == "0":
+            return None
+        sub_type = str(raw_data.get("sub_type", "") or "")
+        raw_duration = raw_data.get("duration", 0)
+        if sub_type == "lift_ban":
+            duration = 0
+        elif isinstance(raw_duration, bool):
+            duration = 0
+        elif isinstance(raw_duration, (int, float)):
+            duration = int(raw_duration)
+        elif isinstance(raw_duration, str) and raw_duration.strip().isdigit():
+            duration = int(raw_duration.strip())
+        else:
+            duration = 0
+        return MetaEvent(
+            "group_ban",
+            {
+                "user_id": user_id,
+                "group_id": _s(raw_data.get("group_id")),
+                "operator_id": _s(raw_data.get("operator_id")),
+                "duration": duration,
+                "sub_type": sub_type,
+            },
+        )
+    if ntype == "group_recall":
+        return MetaEvent(
+            "group_recall",
+            {
+                "user_id": _s(raw_data.get("user_id")),
+                "group_id": _s(raw_data.get("group_id")),
+                "operator_id": _s(raw_data.get("operator_id")),
+                "message_id": _s(raw_data.get("message_id")),
             },
         )
     if ntype == "notify" and raw_data.get("sub_type") == "poke":
@@ -94,8 +134,10 @@ def _ob11_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
 # ---------------------------------------------------------------------------
 def _milky_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
     from nonebot.adapters.milky.event import (
+        GroupMuteEvent,
         GroupNudgeEvent,
         FriendNudgeEvent,
+        MessageRecallEvent,
         GroupMemberDecreaseEvent,
         GroupMemberIncreaseEvent,
     )
@@ -113,12 +155,41 @@ def _milky_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
         )
     if isinstance(ev, GroupMemberDecreaseEvent):
         d = ev.data
+        operator_id = _s(d.operator_id)
         return MetaEvent(
             "user_exit_group",
             {
                 "user_id": _s(d.user_id),
                 "group_id": _s(d.group_id),
+                "operator_id": operator_id,
+                "kick": bool(operator_id and operator_id != "0"),
+            },
+        )
+    if isinstance(ev, GroupMuteEvent):
+        d = ev.data
+        user_id = _s(d.user_id)
+        if not user_id or user_id == "0":
+            return None
+        return MetaEvent(
+            "group_ban",
+            {
+                "user_id": user_id,
+                "group_id": _s(d.group_id),
                 "operator_id": _s(d.operator_id),
+                "duration": int(d.duration),
+            },
+        )
+    if isinstance(ev, MessageRecallEvent):
+        d = ev.data
+        if d.message_scene != "group":
+            return None
+        return MetaEvent(
+            "group_recall",
+            {
+                "user_id": _s(d.sender_id),
+                "group_id": _s(d.peer_id),
+                "operator_id": _s(d.operator_id),
+                "message_id": _s(d.message_seq),
             },
         )
     if isinstance(ev, GroupNudgeEvent):
@@ -149,10 +220,12 @@ def _milky_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
 # ---------------------------------------------------------------------------
 def _ob12_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
     from nonebot.adapters.onebot.v12.event import (
+        GroupMessageDeleteEvent,
         GroupMemberDecreaseEvent,
         GroupMemberIncreaseEvent,
         GuildMemberDecreaseEvent,
         GuildMemberIncreaseEvent,
+        ChannelMessageDeleteEvent,
     )
 
     if isinstance(ev, GroupMemberIncreaseEvent):
@@ -172,6 +245,29 @@ def _ob12_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
                 "user_id": _s(ev.user_id),
                 "group_id": _s(ev.group_id),
                 "operator_id": _s(ev.operator_id),
+                "kick": getattr(ev, "sub_type", "") == "kick",
+            },
+            bot_id="onebot_v12",
+        )
+    if isinstance(ev, GroupMessageDeleteEvent):
+        return MetaEvent(
+            "group_recall",
+            {
+                "user_id": _s(ev.user_id),
+                "group_id": _s(ev.group_id),
+                "operator_id": _s(ev.operator_id),
+                "message_id": _s(ev.message_id),
+            },
+            bot_id="onebot_v12",
+        )
+    if isinstance(ev, ChannelMessageDeleteEvent):
+        return MetaEvent(
+            "group_recall",
+            {
+                "user_id": _s(ev.user_id),
+                "group_id": _s(ev.channel_id),
+                "operator_id": _s(ev.operator_id),
+                "message_id": _s(ev.message_id),
             },
             bot_id="onebot_v12",
         )
@@ -192,6 +288,7 @@ def _ob12_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
                 "user_id": _s(ev.user_id),
                 "group_id": _s(ev.guild_id),
                 "operator_id": _s(ev.operator_id),
+                "kick": getattr(ev, "sub_type", "") == "kick",
             },
             bot_id="onebot_v12",
         )
@@ -199,11 +296,14 @@ def _ob12_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
 
 
 # ---------------------------------------------------------------------------
-# QQ 官方(频道)
+# QQ 官方(频道 / 群)
 # ---------------------------------------------------------------------------
 def _qq_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
     from nonebot.adapters.qq.event import (
+        MessageDeleteEvent,
+        GroupMemberAddEvent,
         GuildMemberAddEvent,
+        GroupMemberRemoveEvent,
         GuildMemberRemoveEvent,
     )
 
@@ -225,6 +325,38 @@ def _qq_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
                 "user_id": _s(ev.user.id if ev.user else ""),
                 "group_id": _s(ev.guild_id),
                 "operator_id": _s(ev.op_user_id),
+            },
+            bot_id="qqguild",
+            user_type="group",
+        )
+    if isinstance(ev, GroupMemberAddEvent):
+        return MetaEvent(
+            "user_join_group",
+            {
+                "user_id": _s(ev.member_openid),
+                "group_id": _s(ev.group_openid),
+            },
+            bot_id="qqgroup",
+            user_type="group",
+        )
+    if isinstance(ev, GroupMemberRemoveEvent):
+        return MetaEvent(
+            "user_exit_group",
+            {
+                "user_id": _s(ev.member_openid),
+                "group_id": _s(ev.group_openid),
+            },
+            bot_id="qqgroup",
+            user_type="group",
+        )
+    if isinstance(ev, MessageDeleteEvent):
+        return MetaEvent(
+            "group_recall",
+            {
+                "user_id": _s(ev.message.author.id),
+                "group_id": _s(ev.message.channel_id),
+                "operator_id": _s(ev.op_user.id),
+                "message_id": _s(ev.message.id),
             },
             bot_id="qqguild",
             user_type="group",
@@ -239,6 +371,7 @@ def _discord_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
     from nonebot.adapters.discord.event import (
         GuildMemberAddEvent,
         GuildMemberRemoveEvent,
+        GuildMessageDeleteEvent,
     )
 
     if isinstance(ev, GuildMemberAddEvent):
@@ -257,6 +390,16 @@ def _discord_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
                 "group_id": _s(ev.guild_id),
             },
         )
+    if isinstance(ev, GuildMessageDeleteEvent):
+        # Discord MESSAGE_DELETE 不携带发送者与操作者
+        return MetaEvent(
+            "group_recall",
+            {
+                "user_id": "",
+                "group_id": _s(ev.channel_id),
+                "message_id": _s(ev.id),
+            },
+        )
     return None
 
 
@@ -267,6 +410,11 @@ def _telegram_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
     from nonebot.adapters.telegram.event import (
         NewChatMemberEvent,
         LeftChatMemberEvent,
+        ChatMemberUpdatedEvent,
+    )
+    from nonebot.adapters.telegram.model import (
+        ChatMemberMember,
+        ChatMemberRestricted,
     )
 
     if isinstance(ev, NewChatMemberEvent):
@@ -277,13 +425,50 @@ def _telegram_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
             {"user_id": user_id, "group_id": _s(ev.chat.id)},
         )
     if isinstance(ev, LeftChatMemberEvent):
-        return MetaEvent(
-            "user_exit_group",
-            {
-                "user_id": _s(ev.left_chat_member.id),
-                "group_id": _s(ev.chat.id),
-            },
+        actor_id = _s(ev.from_.id) if ev.from_ is not None else ""
+        target_id = _s(ev.left_chat_member.id)
+        kicked = bool(actor_id and target_id and actor_id != target_id)
+        data: Dict[str, Any] = {
+            "user_id": target_id,
+            "group_id": _s(ev.chat.id),
+            "kick": kicked,
+        }
+        if kicked:
+            data["operator_id"] = actor_id
+        return MetaEvent("user_exit_group", data)
+    if isinstance(ev, ChatMemberUpdatedEvent):
+        old_m = ev.old_chat_member
+        new_m = ev.new_chat_member
+        operator_id = _s(ev.from_.id)
+        group_id = _s(ev.chat.id)
+        user_id = _s(new_m.user.id)
+        # 禁言：新状态为受限且禁止发言
+        if isinstance(new_m, ChatMemberRestricted) and new_m.can_send_messages is False:
+            duration = max(0, int(new_m.until_date - ev.date)) if new_m.until_date else 0
+            return MetaEvent(
+                "group_ban",
+                {
+                    "user_id": user_id,
+                    "group_id": group_id,
+                    "operator_id": operator_id,
+                    "duration": duration,
+                },
+            )
+        # 解除禁言：旧状态禁止发言，新状态恢复普通成员或允许发言
+        was_muted = isinstance(old_m, ChatMemberRestricted) and old_m.can_send_messages is False
+        now_unmuted = isinstance(new_m, ChatMemberMember) or (
+            isinstance(new_m, ChatMemberRestricted) and new_m.can_send_messages is not False
         )
+        if was_muted and now_unmuted:
+            return MetaEvent(
+                "group_ban",
+                {
+                    "user_id": user_id,
+                    "group_id": group_id,
+                    "operator_id": operator_id,
+                    "duration": 0,
+                },
+            )
     return None
 
 
@@ -307,13 +492,23 @@ def _feishu_to_meta(bot: Bot, ev: Event) -> Optional[MetaEvent]:
         detail = ev.event
         users = detail.users or []
         user_id = _feishu_user_id(users[0].user_id) if users else ""
-        name = "user_join_group" if isinstance(ev, GroupMemberUserAddedEvent) else "user_exit_group"
+        operator_id = _feishu_user_id(detail.operator_id)
+        if isinstance(ev, GroupMemberUserAddedEvent):
+            return MetaEvent(
+                "user_join_group",
+                {
+                    "user_id": user_id,
+                    "group_id": _s(detail.chat_id),
+                    "operator_id": operator_id,
+                },
+            )
         return MetaEvent(
-            name,
+            "user_exit_group",
             {
                 "user_id": user_id,
                 "group_id": _s(detail.chat_id),
-                "operator_id": _feishu_user_id(detail.operator_id),
+                "operator_id": operator_id,
+                "kick": bool(operator_id and user_id and operator_id != user_id),
             },
         )
     return None

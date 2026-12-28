@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(poetry env *)",
+      "Bash(python -c \"import sys; print\\(sys.prefix\\)\")",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\Wuyi\\\\miniforge3\\\\Lib\\\\site-packages\" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match \"adapter|onebot|telegram|discord|milky|heybox|qq|feishu\" } | Select-Object -ExpandProperty Name | Sort-Object)",
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)"
+    ]
+  }
+}

@@ -25,7 +25,7 @@ from nonebot_plugin_alconna.uniseg.constraint import (  # noqa: E402
     SerializeFailed,
 )
 
-from .extras import ban_user, append_qq_markdown
+from .extras import ban_user, kick_user, append_qq_markdown
 from .models import Message, MessageSend
 from .convert import (
     SendSpecials,
@@ -234,12 +234,20 @@ def is_delete_packet(content: list[Message] | None) -> bool:
     return bool(content and len(content) == 1 and content[0].type == "excute_delete_message")
 
 
-async def handle_delete_packet(bot: Bot, msg: MessageSend) -> None:
+def is_ban_packet(content: list[Message] | None) -> bool:
+    return bool(content and len(content) == 1 and content[0].type == "excute_ban_user")
+
+
+def is_kick_packet(content: list[Message] | None) -> bool:
+    return bool(content and len(content) == 1 and content[0].type == "excute_kick_user")
+
+
+async def handle_delete_packet(bot: Bot, msg: MessageSend) -> tuple[bool, str]:
     if not msg.content:
-        return
+        return False, "控制包内容为空"
     data = msg.content[0].data
     if not isinstance(data, dict) or "message_id" not in data:
-        return
+        return False, "缺少 message_id"
     mid = str(data["message_id"])
     target = build_send_target(
         bot,
@@ -251,6 +259,46 @@ async def handle_delete_packet(bot: Bot, msg: MessageSend) -> None:
     )
     exporter = alter_get_exporter(bot.adapter.get_name())
     if exporter is None:
-        logger.warning(f"[gscore] 平台 {msg.bot_id} 暂不支持撤回消息")
-        return
-    await exporter.recall(mid, bot, target)
+        reason = f"平台 {msg.bot_id} 暂不支持撤回消息"
+        logger.warning(f"[gscore] {reason}")
+        return False, reason
+    try:
+        await exporter.recall(mid, bot, target)
+        return True, ""
+    except Exception as exc:
+        reason = str(exc) or type(exc).__name__
+        logger.warning(f"[gscore] 撤回消息失败({msg.bot_id}): {reason}")
+        return False, reason
+
+
+async def handle_ban_packet(bot: Bot, msg: MessageSend) -> tuple[bool, str]:
+    if not msg.content:
+        return False, "控制包内容为空"
+    data = msg.content[0].data
+    if not isinstance(data, dict):
+        return False, "控制包参数无效"
+    return await ban_user(
+        bot,
+        msg.bot_id,
+        {
+            "user_id": str(data["user_id"]) if "user_id" in data and data["user_id"] is not None else "",
+            "group_id": str(data["group_id"]) if "group_id" in data and data["group_id"] is not None else "",
+            "duration": data["duration"] if "duration" in data else 0,
+        },
+    )
+
+
+async def handle_kick_packet(bot: Bot, msg: MessageSend) -> tuple[bool, str]:
+    if not msg.content:
+        return False, "控制包内容为空"
+    data = msg.content[0].data
+    if not isinstance(data, dict):
+        return False, "控制包参数无效"
+    return await kick_user(
+        bot,
+        msg.bot_id,
+        {
+            "user_id": str(data["user_id"]) if "user_id" in data and data["user_id"] is not None else "",
+            "group_id": str(data["group_id"]) if "group_id" in data and data["group_id"] is not None else "",
+        },
+    )

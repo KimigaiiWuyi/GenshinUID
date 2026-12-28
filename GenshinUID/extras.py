@@ -11,7 +11,7 @@ from nonebot.log import logger
 from nonebot.adapters import Bot, Message as NBMessage
 from nonebot.internal.adapter import Event
 
-from .types import UserType, BanPayload
+from .types import UserType, BanPayload, KickPayload
 from .models import Message, MessageReceive
 from .convert import SendSpecials
 from .receive import extract_pm
@@ -290,20 +290,186 @@ def append_qq_markdown(message: NBMessage, specials: SendSpecials) -> NBMessage:
     return message
 
 
-async def ban_user(bot: Bot, bot_id: str, data: BanPayload) -> None:
+_discord_guild_cache: dict[str, int] = {}
+
+
+async def _resolve_discord_guild_id(bot: Bot, channel_or_guild_id: str) -> int | None:
+    if channel_or_guild_id in _discord_guild_cache:
+        return _discord_guild_cache[channel_or_guild_id]
+    from nonebot.adapters.discord.api import is_not_unset
+
+    channel = await bot.get_channel(channel_id=int(channel_or_guild_id))
+    guild_id = getattr(channel, "guild_id", None)
+    if is_not_unset(guild_id) and guild_id is not None:
+        gid = int(guild_id)
+        _discord_guild_cache[channel_or_guild_id] = gid
+        return gid
+    return None
+
+
+def _feishu_member_id_type(user_id: str) -> str:
+    if user_id.startswith("ou_"):
+        return "open_id"
+    if user_id.startswith("on_"):
+        return "union_id"
+    return "user_id"
+
+
+async def ban_user(bot: Bot, bot_id: str, data: BanPayload) -> tuple[bool, str]:
     if "user_id" not in data or "group_id" not in data:
-        return
+        return False, "缺少 user_id 或 group_id"
     duration = data["duration"] if "duration" in data else None
     if duration is None:
-        return
-    if not (isinstance(duration, int) or (isinstance(duration, str) and duration.isdigit())):
-        return
-    if bot_id in {"onebot", "milky"}:
-        await bot.call_api(
-            "set_group_ban",
-            group_id=int(data["group_id"]),
-            user_id=int(data["user_id"]),
-            duration=int(duration),
-        )
-        return
-    logger.warning(f"[gscore] 平台 {bot_id} 暂不支持禁言")
+        return False, "缺少 duration"
+    valid_duration = isinstance(duration, int) or (isinstance(duration, str) and duration.isdigit())
+    if isinstance(duration, bool) or not valid_duration:
+        return False, "duration 参数无效"
+    dur = int(duration)
+    try:
+        if bot_id == "onebot":
+            await bot.call_api(
+                "set_group_ban",
+                group_id=int(data["group_id"]),
+                user_id=int(data["user_id"]),
+                duration=dur,
+            )
+            return True, ""
+        if bot_id == "milky":
+            await bot.call_api(
+                "set_group_member_mute",
+                group_id=int(data["group_id"]),
+                user_id=int(data["user_id"]),
+                duration=dur,
+            )
+            return True, ""
+        if bot_id == "qqguild":
+            from nonebot.adapters.qq.bot import Bot as QQBot
+
+            if isinstance(bot, QQBot):
+                await bot.patch_guild_member_mute(
+                    guild_id=data["group_id"],
+                    user_id=data["user_id"],
+                    mute_seconds=dur,
+                )
+                return True, ""
+        if bot_id == "qqgroup":
+            from datetime import timedelta
+
+            from nonebot.adapters.qq.bot import Bot as QQBot
+            from nonebot.adapters.qq.models.qq import SetMemberMuteState
+
+            if isinstance(bot, QQBot):
+                state = SetMemberMuteState(
+                    op="del" if dur <= 0 else "add",
+                    member_openid=data["user_id"],
+                    mute_expire_at=None if dur <= 0 else timedelta(seconds=dur),
+                )
+                await bot.set_group_members_mute(group_id=data["group_id"], members=[state])
+                return True, ""
+        if bot_id == "telegram":
+            import time
+
+            from nonebot.adapters.telegram.bot import Bot as TGBot
+            from nonebot.adapters.telegram.model import ChatPermissions
+
+            if isinstance(bot, TGBot):
+                unmute = dur <= 0
+                await bot.restrict_chat_member(
+                    chat_id=data["group_id"],
+                    user_id=int(data["user_id"]),
+                    permissions=ChatPermissions(can_send_messages=unmute),
+                    until_date=None if unmute else int(time.time()) + dur,
+                )
+                return True, ""
+        if bot_id == "discord":
+            from datetime import datetime, timezone, timedelta
+
+            from nonebot.adapters.discord.bot import Bot as DCBot
+
+            if isinstance(bot, DCBot):
+                guild_id = await _resolve_discord_guild_id(bot, data["group_id"])
+                if guild_id is None:
+                    return False, "无法从频道解析 Discord guild_id"
+                until = None if dur <= 0 else datetime.now(timezone.utc) + timedelta(seconds=min(dur, 28 * 86400))
+                await bot.modify_guild_member(
+                    guild_id=guild_id,
+                    user_id=int(data["user_id"]),
+                    communication_disabled_until=until,
+                )
+                return True, ""
+    except Exception as exc:
+        reason = str(exc) or type(exc).__name__
+        logger.warning(f"[gscore] 禁言失败({bot_id}): {reason}")
+        return False, reason
+    reason = f"平台 {bot_id} 暂不支持禁言"
+    logger.warning(f"[gscore] {reason}")
+    return False, reason
+
+
+async def kick_user(bot: Bot, bot_id: str, data: KickPayload) -> tuple[bool, str]:
+    if "user_id" not in data or "group_id" not in data:
+        return False, "缺少 user_id 或 group_id"
+    try:
+        if bot_id == "onebot":
+            await bot.call_api(
+                "set_group_kick",
+                group_id=int(data["group_id"]),
+                user_id=int(data["user_id"]),
+            )
+            return True, ""
+        if bot_id == "milky":
+            await bot.call_api(
+                "kick_group_member",
+                group_id=int(data["group_id"]),
+                user_id=int(data["user_id"]),
+            )
+            return True, ""
+        if bot_id == "qqguild":
+            from nonebot.adapters.qq.bot import Bot as QQBot
+
+            if isinstance(bot, QQBot):
+                await bot.delete_member(guild_id=data["group_id"], user_id=data["user_id"])
+                return True, ""
+        if bot_id == "qqgroup":
+            from nonebot.adapters.qq.bot import Bot as QQBot
+
+            if isinstance(bot, QQBot):
+                await bot.batch_remove_group_members(
+                    group_openid=data["group_id"],
+                    member_openids=[data["user_id"]],
+                )
+                return True, ""
+        if bot_id == "telegram":
+            from nonebot.adapters.telegram.bot import Bot as TGBot
+
+            if isinstance(bot, TGBot):
+                await bot.ban_chat_member(chat_id=data["group_id"], user_id=int(data["user_id"]))
+                await bot.unban_chat_member(chat_id=data["group_id"], user_id=int(data["user_id"]))
+                return True, ""
+        if bot_id == "discord":
+            from nonebot.adapters.discord.bot import Bot as DCBot
+
+            if isinstance(bot, DCBot):
+                guild_id = await _resolve_discord_guild_id(bot, data["group_id"])
+                if guild_id is None:
+                    return False, "无法从频道解析 Discord guild_id"
+                await bot.remove_guild_member(guild_id=guild_id, user_id=int(data["user_id"]))
+                return True, ""
+        if bot_id == "feishu":
+            from nonebot.adapters.feishu.bot import Bot as FSBot
+
+            if isinstance(bot, FSBot):
+                await bot.call_api(
+                    f"im/v1/chats/{data['group_id']}/members",
+                    method="DELETE",
+                    query={"member_id_type": _feishu_member_id_type(data["user_id"])},
+                    body={"id_list": [data["user_id"]]},
+                )
+                return True, ""
+    except Exception as exc:
+        reason = str(exc) or type(exc).__name__
+        logger.warning(f"[gscore] 踢人失败({bot_id}): {reason}")
+        return False, reason
+    reason = f"平台 {bot_id} 暂不支持踢人"
+    logger.warning(f"[gscore] {reason}")
+    return False, reason
